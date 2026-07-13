@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open in Obsidian…</title>
+<style>
+  html,body{margin:0;height:100%}
+  body{font-family:-apple-system,system-ui,Segoe UI,sans-serif;background:#0a0a0a;color:#ededed;display:flex;align-items:center;justify-content:center;text-align:center}
+  .wrap{padding:2rem;max-width:32rem}
+  h1{font-size:1.1rem;font-weight:600;opacity:.85}
+  a.btn{display:inline-block;margin-top:1.4rem;padding:.95rem 1.7rem;background:#7c3aed;color:#fff;border-radius:14px;text-decoration:none;font-weight:600;font-size:1.05rem}
+  small{display:block;margin-top:1.6rem;opacity:.45;word-break:break-all}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1 id="msg">Öffne Obsidian…</h1>
+    <a id="link" class="btn" href="#">In Obsidian öffnen</a>
+    <small id="target"></small>
+  </div>
+<script>
+  var p = new URLSearchParams(location.search);
+  var vault = p.get('vault') || 'David2';
+  var f = p.get('f') || '';
+  var uri = 'obsidian://open?vault=' + encodeURIComponent(vault) + '&file=' + encodeURIComponent(f);
+  var link = document.getElementById('link');
+  link.href = uri;
+  document.getElementById('target').textContent = f || '(vault)';
+  // auto-fire the app open on load
+  setTimeout(function(){ window.location.href = uri; }, 150);
+</script>
+</body>
+</html>
